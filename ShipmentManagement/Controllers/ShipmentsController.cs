@@ -10,7 +10,6 @@ namespace ShipmentManagement.Controllers
     public class ShipmentsController : ControllerBase
     {
         private readonly ShipmentService _service;
-
         public ShipmentsController(ShipmentService service)
         {
             _service = service;
