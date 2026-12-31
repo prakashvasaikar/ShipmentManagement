@@ -18,7 +18,7 @@ namespace ShipmentManagement.Appllication.Services
             _repository = repository;
         }
 
-        public async Task<Shipment> CreateAsync(CreateShipmentRequest request)
+        public async Task<Shipment> SaveShipmentDetail(CreateShipmentRequest request)
         {
             if (string.IsNullOrWhiteSpace(request.ShipmentNumber) ||
                 string.IsNullOrWhiteSpace(request.CustomerName) ||
@@ -61,9 +61,9 @@ namespace ShipmentManagement.Appllication.Services
 
         public Task<List<Shipment>> GetShipmentList() => _repository.GetAllAsync();
 
-        public Task<Shipment?> GetByIdAsync(int id) => _repository.GetByIdAsync(id);
+        public Task<Shipment?> GetShipmentById(int id) => _repository.GetByIdAsync(id);
 
-        public async Task<Shipment?> ChangeStatusAsync(int id, ChangeStatusRequest request)
+        public async Task<Shipment> ChangeStatus(int id, ChangeStatusRequest request)
         {
             var shipment = await _repository.GetByIdAsync(id);
 

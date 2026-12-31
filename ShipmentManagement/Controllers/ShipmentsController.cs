@@ -19,20 +19,20 @@ namespace ShipmentManagement.Controllers
         public async Task<IActionResult> GetShipmentList() => Ok(await _service.GetShipmentList());
 
         [HttpGet("getShipmentById{id:int}")]
-        public async Task<IActionResult> GetById(int id)
+        public async Task<IActionResult> GetShipmentById(int id)
         {
-            var shipment = await _service.GetByIdAsync(id);
+            var shipment = await _service.GetShipmentById(id);
             return shipment is null ? NotFound() : Ok(shipment);
         }
 
-        [HttpPost("saveShipment")]
-        public async Task<IActionResult> Create(CreateShipmentRequest request)
+        [HttpPost("saveShipmentDetail")]
+        public async Task<IActionResult> SaveShipmentDetail(CreateShipmentRequest request)
         {
             try
             {
-                var shipment = await _service.CreateAsync(request);
+                var shipment = await _service.SaveShipmentDetail(request);
 
-                return CreatedAtAction(nameof(GetById), new { id = shipment.Id }, shipment);
+                return CreatedAtAction(nameof(GetShipmentById), new { id = shipment.Id }, shipment);
             }
             catch (ArgumentException ex)
             {
@@ -49,7 +49,7 @@ namespace ShipmentManagement.Controllers
         {
             try
             {
-                var shipment = await _service.ChangeStatusAsync(id, request);
+                var shipment = await _service.ChangeStatus(id, request);
                 return shipment is null ? NotFound() : Ok(shipment);
             }
             catch (InvalidOperationException ex)
