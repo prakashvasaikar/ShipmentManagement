@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using ShipmentManagement.Appllication.Interface;
 using ShipmentManagement.Appllication.Services;
 using ShipmentManagement.Infrastructure.Data;
+using ShipmentManagement.Middleware;
 using System.Text.Json.Serialization;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -22,7 +23,14 @@ builder.Services.AddDbContext<ShipmentDbContext>(x => x.UseSqlServer(builder.Con
 
 builder.Services.AddScoped<IShipmentRepository, ShipmentRepository>();
 builder.Services.AddScoped<ShipmentService>();
+
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+builder.Services.AddProblemDetails();
+
 var app = builder.Build();
+
+app.UseExceptionHandler();
+app.UseStatusCodePages();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())

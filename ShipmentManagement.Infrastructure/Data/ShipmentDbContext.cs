@@ -1,9 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using ShipmentManagement.Domain;
-using System;
-using System.Collections.Generic;
-using System.Reflection.Emit;
-using System.Text;
 
 namespace ShipmentManagement.Infrastructure.Data
 {
@@ -17,17 +13,36 @@ namespace ShipmentManagement.Infrastructure.Data
 
         public DbSet<Shipment> Shipments => Set<Shipment>();
 
+        public DbSet<ShipmentStatusHistory> ShipmentStatusHistories=> Set<ShipmentStatusHistory>();
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            base.OnModelCreating(modelBuilder);
+
             var shipment = modelBuilder.Entity<Shipment>();
 
             shipment.Property(s => s.Mode)
-    .HasConversion<string>()
-    .HasMaxLength(20);
+                .HasConversion<string>()
+                .HasMaxLength(20);
 
             shipment.Property(s => s.Status)
                 .HasConversion<string>()
                 .HasMaxLength(30);
+
+            var history = modelBuilder.Entity<ShipmentStatusHistory>();
+
+            history.ToTable("ShipmentStatusHistory");
+
+            history.Property(x => x.PreviousStatus)
+                .HasConversion<string>()
+                .HasMaxLength(30);
+
+            history.Property(x => x.NewStatus)
+                .HasConversion<string>()
+                .HasMaxLength(30);
+
+            history.Property(x => x.Remarks)
+                .HasMaxLength(500);
         }
     }
 }

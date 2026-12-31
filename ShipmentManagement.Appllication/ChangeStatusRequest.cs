@@ -1,9 +1,10 @@
-﻿using ShipmentManagement.Domain;
-using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using System.ComponentModel.DataAnnotations;
+using ShipmentManagement.Domain;
 
-namespace ShipmentManagement.Appllication
-{
-    public record ChangeStatusRequest(ShipmentStatus Status);
-}
+namespace ShipmentManagement.Appllication;
+
+public record ChangeStatusRequest(
+    [Required] ShipmentStatus? Status,
+    int ChangedByEmployeeId,
+    string? Remarks
+);

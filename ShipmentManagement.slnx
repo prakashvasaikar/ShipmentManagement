@@ -2,5 +2,6 @@
   <Project Path="ShipmentManagement.Appllication/ShipmentManagement.Appllication.csproj" Id="5865e88d-d9dd-43e6-85a3-4c1c2ad242ed" />
   <Project Path="ShipmentManagement.Domain/ShipmentManagement.Domain.csproj" Id="83c4dbb2-8df7-4034-ac59-8900c070c539" />
   <Project Path="ShipmentManagement.Infrastructure/ShipmentManagement.Infrastructure.csproj" Id="aca14a16-0195-4b8b-9f78-1f1f3b1d7050" />
+  <Project Path="ShipmentManagement.Tests/ShipmentManagement.Tests.csproj" Id="e8af9e6f-a703-4c22-ae00-0a06073b43ee" />
   <Project Path="ShipmentManagement/ShipmentManagement.csproj" />
 </Solution>

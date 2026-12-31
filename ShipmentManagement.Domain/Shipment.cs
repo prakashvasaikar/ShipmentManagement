@@ -20,12 +20,16 @@ namespace ShipmentManagement.Domain
         public ShipmentStatus Status { get; set; } = ShipmentStatus.Draft;
         public decimal EstimatedRevenue { get; set; }
         public decimal EstimatedCost { get; set; }
+        [NotMapped]
+        public decimal EstimatedProfit => EstimatedRevenue - EstimatedCost;
         public int BranchId { get; set; }
         public int AssignedEmployeeId { get; set; }
         public DateTime ExpectedDepartureDate { get; set; }
         public DateTime ExpectedArrivalDate { get; set; }
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
         public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;
+
+        
 
         public void ChangeStatus(ShipmentStatus next)
         {
@@ -45,8 +49,10 @@ namespace ShipmentManagement.Domain
             };
 
             if (!allowed)
-                throw new InvalidOperationException(
+            {
+                throw new ShipmentConflictException(
                     $"Cannot change status from {Status} to {next}.");
+            }
 
             Status = next;
             UpdatedAt = DateTime.UtcNow;
